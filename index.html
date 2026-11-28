@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Developer Hourly Rate &amp; Tax Calculator</title>
+  <meta name="description" content="Free freelance developer hourly rate and self employment tax calculator, plus an Upwork and Fiverr fee net profit estimator tool.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://example.com/freelance-developer-rate-tax-calculator">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Freelance Developer Hourly Rate &amp; Self-Employment Tax Calculator">
+  <meta property="og:description" content="Calculate your minimum freelance developer hourly rate, quarterly tax set-aside, and real take-home pay after Upwork or Fiverr fees.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/freelance-developer-rate-tax-calculator">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Freelance Developer Hourly Rate &amp; Tax Calculator">
+  <meta name="twitter:description" content="Calculate your minimum freelance developer hourly rate, quarterly self-employment tax, and net profit after Upwork or Fiverr fees.">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M22 22L12 32l10 10M42 22l10 10-10 10' fill='none' stroke='%2338bdf8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M35 19l-6 26' fill='none' stroke='%2310b981' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Freelance Developer Hourly Rate & Self-Employment Tax Calculator",
+        "url": "https://example.com/freelance-developer-rate-tax-calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "An interactive freelance developer hourly rate and self employment tax calculator paired with an Upwork and Fiverr fee net profit estimator tool."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why should I calculate my rate using 25 to 30 billable hours instead of 40?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Full-time freelancers rarely bill 40 hours every week. Writing proposals, client calls, invoicing, bookkeeping, debugging your own tooling, and learning new frameworks eat 10 to 15 hours a week. Pricing off 25 to 30 billable hours keeps your income stable when unpaid admin work piles up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 15.3% US self-employment tax?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "W-2 employees split Social Security and Medicare taxes with their employer. As a 1099 independent contractor, you pay both halves: 12.4% for Social Security (up to the annual wage base limit) and 2.9% for Medicare, totaling 15.3%. This applies on top of your federal and state income tax brackets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When are quarterly estimated tax payments due?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the United States, the IRS expects quarterly estimated payments (Form 1040-ES) on April 15, June 15, September 15, and January 15 of the following year. Moving your estimated tax reserve into a separate high-yield savings account after every paid invoice prevents cash-flow surprises."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I pass Upwork or Fiverr fees on to my clients?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You should not add a separate line item labeled 'Upwork fee' if a platform's terms restrict surcharging, nor should you ask clients to pay off-platform. Instead, bake the 10% or 20% fee directly into your quoted rate or project bid using the Reverse Charge toggle so your net take-home matches your direct-client rate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which business expenses reduce my taxable freelance profit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ordinary and necessary software engineering costs generally reduce your net taxable profit. Common examples include IDE and SaaS subscriptions, cloud hosting, domain renewals, laptops and monitors, accounting software, platform service fees, and self-employed health insurance premiums."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --primary-soft: rgba(15, 98, 254, 0.08);
+      --net-color: #059669;
+      --tax-color: #d97706;
+      --fee-color: #dc2626;
+      --exp-color: #6366f1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elevated: #111827;
+      --bg-subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #263244;
+      --border-strong: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --net-color: #10b981;
+      --tax-color: #f59e0b;
+      --fee-color: #f87171;
+      --exp-color: #818cf8;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header & Nav */
+    .site-header {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 2.25rem 0 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      max-width: 720px;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+    }
+
+    /* Calculator Shell */
+    .calc-section {
+      padding: 0.5rem 0 2.5rem;
+    }
+
+    .calc-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 0.4rem;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--bg-elevated);
+      color: var(--primary);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-panel {
+      padding: 1.5rem;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* Form Controls */
+    .inputs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix,
+    .input-suffix {
+      position: absolute;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      pointer-events: none;
+    }
+
+    .input-prefix {
+      left: 0.85rem;
+    }
+
+    .input-suffix {
+      right: 0.85rem;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .has-prefix input {
+      padding-left: 1.85rem;
+    }
+
+    .has-suffix input {
+      padding-right: 2.2rem;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-color: var(--primary);
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr 88px;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+    }
+
+    .pill-btn {
+      padding: 0.35rem 0.68rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .segmented {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem;
+      gap: 0.2rem;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inline-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .fee-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .toggle-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+    }
+
+    .toggle-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.15rem;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toggle-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toggle-desc {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    /* Results Column */
+    .results-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .hero-metric {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+    }
+
+    .hero-metric-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .hero-metric-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.85rem, 3.5vw, 2.35rem);
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin-top: 0.2rem;
+    }
+
+    .hero-metric-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .metric-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin-top: 0.2rem;
+    }
+
+    .metric-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Stacked Breakdown Bar */
+    .breakdown-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .breakdown-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin: 0 0 0.65rem;
+      color: var(--text);
+    }
+
+    .stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      margin-bottom: 0.85rem;
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .seg-net { background-color: var(--net-color); }
+    .seg-tax { background-color: var(--tax-color); }
+    .seg-fee { background-color: var(--fee-color); }
+    .seg-exp { background-color: var(--exp-color); }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .legend-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--text-muted);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Action Bar */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+    }
+
+    /* Editorial Sections */
+    .editorial {
+      padding: 1rem 0 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .content-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .content-card h2 {
+      margin: 0 0 0.9rem;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .content-card h3 {
+      margin: 1.25rem 0 0.45rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .content-card p {
+      margin: 0 0 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .content-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .formula-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--text);
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+
+    .example-list {
+      margin: 0.75rem 0 1rem;
+      padding-left: 1.25rem;
+      color: var(--text-muted);
+    }
+
+    .example-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .example-list strong {
+      color: var(--text);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.8rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    td:first-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num-col {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .badge-net {
+      color: var(--net-color);
+      font-weight: 700;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      background: var(--bg);
+    }
+
+    .faq-item h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 2rem 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .disclaimer {
+      max-width: 820px;
+      line-height: 1.55;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .calc-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2rem;
+      }
+
+      .tab-panel {
+        padding: 1.75rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .metrics-grid,
+      .legend-grid,
+      .inline-two {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-btn {
+        font-size: 0.84rem;
+        padding: 0.65rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="DevRate Calculator Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 22L12 32l10 10M42 22l10 10-10 10" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M35 19l-6 26" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>DevRate Calc</span>
+      </a>
+
+      <nav class="nav-group" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#calculator">Calculator</a></li>
+          <li><a href="#rate-math">Rate Math</a></li>
+          <li><a href="#platform-comparison">Platform Fees</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+          <span id="themeIcon" aria-hidden="true">&#9790;</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">1099 &amp; Independent Contractor Tool</span>
+        <h1>Freelance Developer Hourly Rate &amp; Self-Employment Tax Calculator</h1>
+        <p class="hero-subtitle">
+          Work backward from your target take-home pay to set a sustainable hourly rate, plan quarterly tax reserves, and estimate net profit after Upwork or Fiverr fees.
+        </p>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-section" aria-label="Interactive calculators">
+      <div class="container">
+        <div class="calc-card">
+          <div class="tabs-bar" role="tablist" aria-label="Calculator modes">
+            <button
+              type="button"
+              id="tab-hourly"
+              class="tab-btn"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-hourly"
+            >
+              Hourly Rate &amp; SE Tax
+            </button>
+            <button
+              type="button"
+              id="tab-platform"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-platform"
+            >
+              Upwork &amp; Fiverr Net Profit
+            </button>
+          </div>
+
+          <!-- TAB 1: HOURLY RATE & SE TAX -->
+          <div id="panel-hourly" class="tab-panel" role="tabpanel" aria-labelledby="tab-hourly">
+            <div class="calc-grid">
+              <div class="inputs-col">
+                <div class="field">
+                  <div class="field-header">
+                    <label for="netIncome">Desired Annual Net Take-Home Income</label>
+                    <span class="field-hint">After taxes &amp; expenses</span>
+                  </div>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="netIncome" min="0" step="1000" value="90000">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-header">
+                    <label for="annualExpenses">Annual Business Expenses</label>
+                    <span class="field-hint">Software, hosting, gear, health</span>
+                  </div>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="annualExpenses" min="0" step="500" value="12000">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-header">
+                    <label for="billableHours">Billable Hours per Week</label>
+                    <span class="field-hint">Typical range: 25&ndash;30 hrs</span>
+                  </div>
+                  <div class="range-row">
+                    <input type="range" id="billableHoursRange" min="5" max="60" step="1" value="25" aria-label="Billable hours per week slider">
+                    <div class="input-wrap">
+                      <input type="number" id="billableHours" min="1" max="80" step="1" value="25">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-header">
+                    <label for="weeksOff">Unpaid Weeks Off per Year</label>
+                    <span class="field-hint">Vacation, sick days, holidays</span>
+                  </div>
+                  <div class="input-wrap has-suffix">
+                    <input type="number" id="weeksOff" min="0" max="51" step="1" value="4">
+                    <span class="input-suffix">wks</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-header">
+                    <label for="taxRate">Estimated Self-Employment &amp; Income Tax Rate</label>
+                    <span class="field-hint">Effective combined %</span>
+                  </div>
+                  <div class="input-wrap has-suffix">
+                    <input type="number" id="taxRate" min="0" max="80" step="0.1" value="27.3">
+                    <span class="input-suffix">%</span>
+                  </div>
+                  <div class="preset-row" id="taxPresets" role="group" aria-label="Tax rate presets">
+                    <button type="button" class="pill-btn active" data-rate="27.3">US 27.3% (15.3% SE + 12% Fed)</button>
+                    <button type="button" class="pill-btn" data-rate="32">Mid 32%</button>
+                    <button type="button" class="pill-btn" data-rate="35">High 35%</button>
+                    <button type="button" class="pill-btn" data-rate="custom">Custom</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="results-col" aria-live="polite">
+                <div class="hero-metric">
+                  <div class="hero-metric-label">Recommended Minimum Hourly Rate</div>
+                  <div class="hero-metric-value" id="outHourlyRate">$113.16</div>
+                  <div class="hero-metric-sub" id="outDayRate">Approx. $905 / 8-hr day &bull; $2,829 / billable week</div>
+                </div>
+
+                <div class="metrics-grid">
+                  <div class="metric-box">
+                    <div class="metric-label">Required Annual Gross</div>
+                    <div class="metric-value" id="outGrossRevenue">$135,796</div>
+                    <div class="metric-note" id="outMonthlyGross">$11,316 / month</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Annual Tax Set-Aside</div>
+                    <div class="metric-value" id="outAnnualTax">$33,796</div>
+                    <div class="metric-note" id="outQuarterlyTax">$8,449 / quarter</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Annual Billable Hours</div>
+                    <div class="metric-value" id="outBillableHours">1,200 hrs</div>
+                    <div class="metric-note" id="outWorkingWeeks">48 working weeks</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Pre-Tax Business Profit</div>
+                    <div class="metric-value" id="outPreTaxProfit">$123,796</div>
+                    <div class="metric-note">Gross minus expenses</div>
+                  </div>
+                </div>
+
+                <div class="breakdown-box">
+                  <p class="breakdown-title">Gross Revenue Breakdown</p>
+                  <div class="stacked-bar" role="img" aria-label="Stacked breakdown of gross revenue into net take-home, taxes, and expenses">
+                    <div class="bar-seg seg-net" id="bar1Net" style="width: 66.3%"></div>
+                    <div class="bar-seg seg-tax" id="bar1Tax" style="width: 24.9%"></div>
+                    <div class="bar-seg seg-fee" id="bar1Fee" style="width: 0%"></div>
+                    <div class="bar-seg seg-exp" id="bar1Exp" style="width: 8.8%"></div>
+                  </div>
+                  <div class="legend-grid">
+                    <div class="legend-item">
+                      <span class="legend-left"><span class="dot seg-net"></span>Net Take-Home</span>
+                      <span class="legend-val" id="leg1Net">66.3%</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="legend-left"><span class="dot seg-tax"></span>Taxes</span>
+                      <span class="legend-val" id="leg1Tax">24.9%</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="legend-left"><span class="dot seg-exp"></span>Expenses</span>
+                      <span class="legend-val" id="leg1Exp">8.8%</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="legend-left"><span class="dot seg-fee"></span>Platform Fees</span>
+                      <span class="legend-val" id="leg1Fee">0.0%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="action-row">
+                  <button type="button" class="btn-primary" id="copyHourlyBtn">Copy Breakdown Summary</button>
+                  <button type="button" class="btn-secondary" id="resetHourlyBtn">Reset Defaults</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: UPWORK & FIVERR FEE NET PROFIT ESTIMATOR -->
+          <div id="panel-platform" class="tab-panel" role="tabpanel" aria-labelledby="tab-platform" hidden>
+            <div class="calc-grid">
+              <div class="inputs-col">
+                <div class="field">
+                  <div class="field-header">
+                    <label>Contract Pricing Mode</label>
+                    <div class="segmented" role="group" aria-label="Contract pricing mode">
+                      <button type="button" class="seg-btn active" id="modeFixedBtn">Fixed Project</button>
+                      <button type="button" class="seg-btn" id="modeHourlyBtn">Hourly &times; Hours</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field" id="fixedAmountField">
+                  <div class="field-header">
+                    <label for="projectAmount" id="projectAmountLabel">Project / Contract Gross Amount</label>
+                    <span class="field-hint" id="projectAmountHint">Before fees &amp; taxes</span>
+                  </div>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="projectAmount" min="0" step="100" value="2000">
+                  </div>
+                </div>
+
+                <div class="inline-two" id="hourlyAmountFields" hidden>
+                  <div class="field">
+                    <label for="contractHourlyRate" id="contractHourlyLabel">Hourly Rate</label>
+                    <div class="input-wrap has-prefix">
+                      <span class="input-prefix">$</span>
+                      <input type="number" id="contractHourlyRate" min="0" step="5" value="100">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="contractHours">Total Hours</label>
+                    <div class="input-wrap has-suffix">
+                      <input type="number" id="contractHours" min="0.5" step="1" value="20">
+                      <span class="input-suffix">hrs</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-header">
+                    <label for="platformFeePct">Platform Service Fee</label>
+                    <span class="field-hint">Marketplace commission</span>
+                  </div>
+                  <div class="input-wrap has-suffix">
+                    <input type="number" id="platformFeePct" min="0" max="60" step="0.5" value="10">
+                    <span class="input-suffix">%</span>
+                  </div>
+                  <div class="preset-row" id="platformPresets" role="group" aria-label="Platform presets">
+                    <button type="button" class="pill-btn active" data-fee="10">Upwork (10%)</button>
+                    <button type="button" class="pill-btn" data-fee="20">Fiverr (20%)</button>
+                    <button type="button" class="pill-btn" data-fee="0">Direct Client (0%)</button>
+                    <button type="button" class="pill-btn" data-fee="custom">Custom %</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-header">
+                    <label for="processingFee">Payment / Withdrawal Processing Fee</label>
+                    <span class="field-hint">Stripe, PayPal, or wire fee</span>
+                  </div>
+                  <div class="fee-row">
+                    <div class="input-wrap has-suffix" id="processingInputWrap">
+                      <span class="input-prefix" id="procPrefix" hidden>$</span>
+                      <input type="number" id="processingFee" min="0" step="0.1" value="0">
+                      <span class="input-suffix" id="procSuffix">%</span>
+                    </div>
+                    <div class="segmented" role="group" aria-label="Processing fee unit">
+                      <button type="button" class="seg-btn active" id="procPctBtn">%</button>
+                      <button type="button" class="seg-btn" id="procFlatBtn">$</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-header">
+                    <label for="platformTaxRate">Estimated Tax Reserve</label>
+                    <span class="field-hint">Applied to net profit after fees</span>
+                  </div>
+                  <div class="input-wrap has-suffix">
+                    <input type="number" id="platformTaxRate" min="0" max="80" step="0.1" value="27.3">
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+
+                <label class="toggle-card" for="reverseCharge">
+                  <input type="checkbox" id="reverseCharge">
+                  <span>
+                    <span class="toggle-title">Reverse Charge Mode</span>
+                    <span class="toggle-desc">Calculate what to bill the client to keep my target net amount</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="results-col" aria-live="polite">
+                <div class="hero-metric">
+                  <div class="hero-metric-label" id="out2HeroLabel">True Net Profit / Take-Home Pay</div>
+                  <div class="hero-metric-value" id="out2HeroValue">$1,308.60</div>
+                  <div class="hero-metric-sub" id="out2HeroSub">From $2,000.00 gross &bull; 65.4% effective margin</div>
+                </div>
+
+                <div class="metrics-grid">
+                  <div class="metric-box">
+                    <div class="metric-label">Platform Fee Deducted</div>
+                    <div class="metric-value" id="out2PlatformFee">$200.00</div>
+                    <div class="metric-note" id="out2PlatformPct">10.0% of gross</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Processing Fee</div>
+                    <div class="metric-value" id="out2ProcessingFee">$0.00</div>
+                    <div class="metric-note" id="out2ProcessingNote">Withdrawal / card fee</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Estimated Tax Reserve</div>
+                    <div class="metric-value" id="out2TaxReserve">$491.40</div>
+                    <div class="metric-note" id="out2TaxNote">27.3% of post-fee profit</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Effective Profit Margin</div>
+                    <div class="metric-value" id="out2Margin">65.4%</div>
+                    <div class="metric-note" id="out2NetHourly">Keep $65.43 / hr (20 hrs)</div>
+                  </div>
+                </div>
+
+                <div class="breakdown-box">
+                  <p class="breakdown-title">Contract Dollar Split</p>
+                  <div class="stacked-bar" role="img" aria-label="Stacked breakdown of contract revenue into net take-home, taxes, and platform fees">
+                    <div class="bar-seg seg-net" id="bar2Net" style="width: 65.4%"></div>
+                    <div class="bar-seg seg-tax" id="bar2Tax" style="width: 24.6%"></div>
+                    <div class="bar-seg seg-fee" id="bar2Fee" style="width: 10.0%"></div>
+                    <div class="bar-seg seg-exp" id="bar2Exp" style="width: 0%"></div>
+                  </div>
+                  <div class="legend-grid">
+                    <div class="legend-item">
+                      <span class="legend-left"><span class="dot seg-net"></span>Net Take-Home</span>
+                      <span class="legend-val" id="leg2Net">65.4%</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="legend-left"><span class="dot seg-tax"></span>Taxes</span>
+                      <span class="legend-val" id="leg2Tax">24.6%</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="legend-left"><span class="dot seg-fee"></span>Platform &amp; Fees</span>
+                      <span class="legend-val" id="leg2Fee">10.0%</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="legend-left"><span class="dot seg-exp"></span>Expenses</span>
+                      <span class="legend-val" id="leg2Exp">0.0%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="action-row">
+                  <button type="button" class="btn-primary" id="copyPlatformBtn">Copy Breakdown Summary</button>
+                  <button type="button" class="btn-secondary" id="resetPlatformBtn">Reset Defaults</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container editorial">
+      <article id="rate-math" class="content-card">
+        <h2>How the Freelance Developer Hourly Rate &amp; Tax Math Works</h2>
+        <p>
+          Most new independent developers price themselves by taking a former W-2 salary and dividing by 2,080 hours. That shortcut almost always underprices your work because it ignores self-employment tax, unpaid administrative time, health insurance, and software overhead.
+        </p>
+        <p>
+          This freelance developer hourly rate and self employment tax calculator works backward from the net cash you actually want to keep in your bank account. Because legitimate business expenses reduce your taxable profit, taxes are applied to pre-tax profit rather than raw gross revenue.
+        </p>
+
+        <div class="formula-box">
+          Pre-Tax Profit = Desired Net Income / (1 - Tax Rate)<br>
+          Required Gross Revenue = Pre-Tax Profit + Annual Business Expenses<br>
+          Billable Hours per Year = (52 - Unpaid Weeks Off) &times; Billable Hours per Week<br>
+          Minimum Hourly Rate = Required Gross Revenue / Billable Hours per Year
+        </div>
+
+        <h3>Worked Example: Targeting $90,000 Net Take-Home</h3>
+        <p>
+          Suppose you want to clear <strong>$90,000</strong> a year after taxes and expenses. You spend <strong>$12,000</strong> annually on health insurance, cloud servers, IDEs, accounting, and hardware upgrades. You plan on <strong>4 weeks off</strong> per year and realistically bill <strong>25 hours per week</strong> (leaving 10&ndash;15 hours for sales calls, scoping, and admin).
+        </p>
+        <ul class="example-list">
+          <li><strong>Tax Rate Assumption:</strong> 27.3% (15.3% US self-employment tax + 12% effective federal income tax).</li>
+          <li><strong>Required Pre-Tax Profit:</strong> $90,000 &divide; (1 &minus; 0.273) = <strong>$123,796</strong>.</li>
+          <li><strong>Annual Tax Set-Aside:</strong> $123,796 &minus; $90,000 = <strong>$33,796</strong> (about $8,449 per quarter).</li>
+          <li><strong>Required Gross Revenue:</strong> $123,796 + $12,000 expenses = <strong>$135,796</strong>.</li>
+          <li><strong>Annual Billable Hours:</strong> 48 working weeks &times; 25 hours = <strong>1,200 billable hours</strong>.</li>
+          <li><strong>Minimum Hourly Rate:</strong> $135,796 &divide; 1,200 = <strong>$113.16 / hour</strong>.</li>
+        </ul>
+        <p>
+          Seeing $113/hr can feel high if you used to make $45/hr as a salaried engineer, yet both figures produce roughly the same personal spending power once employer benefits and payroll taxes are removed.
+        </p>
+      </article>
+
+      <article id="platform-comparison" class="content-card">
+        <h2>Upwork vs. Fiverr vs. Direct Client Comparison</h2>
+        <p>
+          Marketplace platforms bring warm leads, escrow protection, and automated invoicing, but their commissions cut directly into your margin. Use the Upwork and Fiverr fee net profit estimator tool above to test your own numbers. Below is a concrete comparison on a <strong>$2,000 fixed-price project</strong> requiring <strong>20 hours of work</strong> ($100/hr nominal rate), assuming a <strong>27.3% tax reserve</strong> on post-fee profit.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client Channel</th>
+                <th>Fee Rate</th>
+                <th>Fee Deducted</th>
+                <th>Est. Tax (27.3%)</th>
+                <th>Net Take-Home</th>
+                <th>Effective Net / Hr</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Direct Client (ACH / Wire)</td>
+                <td class="num-col">0%</td>
+                <td class="num-col">$0.00</td>
+                <td class="num-col">$546.00</td>
+                <td class="num-col badge-net">$1,454.00</td>
+                <td class="num-col">$72.70 / hr</td>
+              </tr>
+              <tr>
+                <td>Direct Client (Stripe Card)</td>
+                <td class="num-col">2.9%</td>
+                <td class="num-col">$58.00</td>
+                <td class="num-col">$530.17</td>
+                <td class="num-col badge-net">$1,411.83</td>
+                <td class="num-col">$70.59 / hr</td>
+              </tr>
+              <tr>
+                <td>Upwork (Flat Service Fee)</td>
+                <td class="num-col">10%</td>
+                <td class="num-col">$200.00</td>
+                <td class="num-col">$491.40</td>
+                <td class="num-col badge-net">$1,308.60</td>
+                <td class="num-col">$65.43 / hr</td>
+              </tr>
+              <tr>
+                <td>Fiverr (Seller Commission)</td>
+                <td class="num-col">20%</td>
+                <td class="num-col">$400.00</td>
+                <td class="num-col">$436.80</td>
+                <td class="num-col badge-net">$1,163.20</td>
+                <td class="num-col">$58.16 / hr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top: 1rem;">
+          On Fiverr, keeping the same $1,454 net take-home as a direct ACH client requires quoting <strong>$2,500</strong> instead of $2,000. On Upwork, you need to quote <strong>$2,222</strong>. Turn on <strong>Reverse Charge Mode</strong> in Tab 2 to compute that exact quote automatically before sending a proposal.
+        </p>
+      </article>
+
+      <section id="faq" class="content-card" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Why should I calculate my rate using 25 to 30 billable hours instead of 40?</h3>
+            <p>
+              Full-time freelancers rarely bill 40 hours every week. Writing proposals, discovery calls, invoicing, bookkeeping, debugging your own tooling, and learning new frameworks eat 10 to 15 hours a week. Pricing off 25 to 30 billable hours keeps your income stable when unpaid admin work piles up.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>What is the 15.3% US self-employment tax?</h3>
+            <p>
+              W-2 employees split Social Security and Medicare taxes with their employer. As a 1099 independent contractor, you pay both halves: 12.4% for Social Security (up to the annual wage base limit) and 2.9% for Medicare, totaling 15.3%. This applies on top of your federal and state income tax brackets.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>When are quarterly estimated tax payments due?</h3>
+            <p>
+              In the United States, the IRS expects quarterly estimated payments (Form 1040-ES) on April 15, June 15, September 15, and January 15 of the following year. Moving your estimated tax reserve into a separate savings account after every paid invoice prevents cash-flow surprises.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I pass Upwork or Fiverr fees on to my clients?</h3>
+            <p>
+              Avoid adding a separate line item labeled &ldquo;Upwork fee&rdquo; or asking clients to pay off-platform, as both violate marketplace rules. Instead, build the 10% or 20% fee directly into your quoted hourly rate or fixed project bid using Reverse Charge Mode so your net take-home matches your direct-client rate.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Which business expenses reduce my taxable freelance profit?</h3>
+            <p>
+              Ordinary and necessary software engineering costs generally reduce your net taxable profit. Common examples include IDE and SaaS subscriptions, cloud hosting, domain renewals, laptops and monitors, accounting software, platform service fees, and self-employed health insurance premiums.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="disclaimer">
+        <strong>Disclaimer:</strong> All tax reserves, self-employment tax rates, and net profit figures generated by this tool are estimates for planning purposes only and do not constitute formal tax, legal, or accounting advice. Actual tax liability depends on your filing status, deductions, state or local taxes, and jurisdiction. Consult a licensed CPA or tax professional for advice on your specific situation.
+      </p>
+      <p>&copy; <span id="currentYear">2026</span> DevRate Calc. Built with plain HTML, CSS, and Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ---------- Helpers ----------
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function numVal(el, fallback) {
+        var v = parseFloat(el.value);
+        return Number.isFinite(v) ? v : fallback;
+      }
+
+      function clamp(val, min, max) {
+        return Math.min(Math.max(val, min), max);
+      }
+
+      function fmtMoney(val, decimals) {
+        var d = typeof decimals === "number" ? decimals : 2;
+        var safe = Number.isFinite(val) ? val : 0;
+        return "$" + safe.toLocaleString("en-US", {
+          minimumFractionDigits: d,
+          maximumFractionDigits: d
+        });
+      }
+
+      function fmtInt(val) {
+        var safe = Number.isFinite(val) ? Math.round(val) : 0;
+        return safe.toLocaleString("en-US");
+      }
+
+      function fmtPct(val) {
+        var safe = Number.isFinite(val) ? val : 0;
+        return safe.toFixed(1) + "%";
+      }
+
+      function copyToClipboard(text, btn) {
+        var original = btn.textContent;
+        function markCopied() {
+          btn.textContent = "Copied!";
+          setTimeout(function () {
+            btn.textContent = original;
+          }, 1800);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (e) {
+          // ignore
+        }
+        document.body.removeChild(ta);
+        done();
+      }
+
+      // ---------- Theme Toggle ----------
+      var themeToggle = $("themeToggle");
+      var themeIcon = $("themeIcon");
+      var themeLabel = $("themeLabel");
+      var THEME_KEY = "devrate-theme";
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        if (theme === "dark") {
+          themeIcon.innerHTML = "&#9728;";
+          themeLabel.textContent = "Light";
+        } else {
+          themeIcon.innerHTML = "&#9790;";
+          themeLabel.textContent = "Dark";
+        }
+      }
+
+      (function initTheme() {
+        var saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {
+          saved = null;
+        }
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          applyTheme("dark");
+        } else {
+          applyTheme("light");
+        }
+      })();
+
+      themeToggle.addEventListener("click", function () {
+        var current = document.documentElement.getAttribute("data-theme");
+        var next = current === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (e) {
+          // ignore storage restrictions
+        }
+      });
+
+      // ---------- Tabs ----------
+      var tabHourly = $("tab-hourly");
+      var tabPlatform = $("tab-platform");
+      var panelHourly = $("panel-hourly");
+      var panelPlatform = $("panel-platform");
+
+      function switchTab(active) {
+        var isHourly = active === "hourly";
+        tabHourly.setAttribute("aria-selected", String(isHourly));
+        tabPlatform.setAttribute("aria-selected", String(!isHourly));
+        panelHourly.hidden = !isHourly;
+        panelPlatform.hidden = isHourly;
+      }
+
+      tabHourly.addEventListener("click", function () { switchTab("hourly"); });
+      tabPlatform.addEventListener("click", function () { switchTab("platform"); });
+
+      // ---------- Tab 1: Hourly Rate & SE Tax ----------
+      var netIncomeEl = $("netIncome");
+      var annualExpensesEl = $("annualExpenses");
+      var billableHoursEl = $("billableHours");
+      var billableHoursRangeEl = $("billableHoursRange");
+      var weeksOffEl = $("weeksOff");
+      var taxRateEl = $("taxRate");
+      var taxPresets = $("taxPresets").querySelectorAll(".pill-btn");
+
+      var latestHourlySummary = "";
+
+      function syncTaxPresetHighlight(rateValue) {
+        var matched = false;
+        taxPresets.forEach(function (btn) {
+          var preset = btn.getAttribute("data-rate");
+          if (preset !== "custom" && Math.abs(parseFloat(preset) - rateValue) < 0.01) {
+            btn.classList.add("active");
+            matched = true;
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+        if (!matched) {
+          taxPresets.forEach(function (btn) {
+            if (btn.getAttribute("data-rate") === "custom") {
+              btn.classList.add("active");
+            }
+          });
+        }
+      }
+
+      function calcHourly() {
+        var netIncome = Math.max(0, numVal(netIncomeEl, 0));
+        var expenses = Math.max(0, numVal(annualExpensesEl, 0));
+        var hoursPerWeek = clamp(numVal(billableHoursEl, 25), 1, 80);
+        var weeksOff = clamp(numVal(weeksOffEl, 4), 0, 51);
+        var taxRatePct = clamp(numVal(taxRateEl, 27.3), 0, 80);
+        var taxRate = taxRatePct / 100;
+
+        var workingWeeks = Math.max(1, 52 - weeksOff);
+        var annualHours = workingWeeks * hoursPerWeek;
+
+        var preTaxProfit = taxRate < 0.99 ? netIncome / (1 - taxRate) : netIncome;
+        var annualTax = Math.max(0, preTaxProfit - netIncome);
+        var quarterlyTax = annualTax / 4;
+        var grossRevenue = preTaxProfit + expenses;
+        var hourlyRate = annualHours > 0 ? grossRevenue / annualHours : 0;
+        var dayRate = hourlyRate * 8;
+        var weeklyGross = hourlyRate * hoursPerWeek;
+        var monthlyGross = grossRevenue / 12;
+
+        $("outHourlyRate").textContent = fmtMoney(hourlyRate, 2);
+        $("outDayRate").textContent = "Approx. " + fmtMoney(dayRate, 0) + " / 8-hr day \u2022 " + fmtMoney(weeklyGross, 0) + " / billable week";
+        $("outGrossRevenue").textContent = fmtMoney(grossRevenue, 0);
+        $("outMonthlyGross").textContent = fmtMoney(monthlyGross, 0) + " / month";
+        $("outAnnualTax").textContent = fmtMoney(annualTax, 0);
+        $("outQuarterlyTax").textContent = fmtMoney(quarterlyTax, 0) + " / quarter";
+        $("outBillableHours").textContent = fmtInt(annualHours) + " hrs";
+        $("outWorkingWeeks").textContent = workingWeeks + " working weeks";
+        $("outPreTaxProfit").textContent = fmtMoney(preTaxProfit, 0);
+
+        var netPct = grossRevenue > 0 ? (netIncome / grossRevenue) * 100 : 0;
+        var taxPct = grossRevenue > 0 ? (annualTax / grossRevenue) * 100 : 0;
+        var expPct = grossRevenue > 0 ? (expenses / grossRevenue) * 100 : 0;
+
+        $("bar1Net").style.width = netPct.toFixed(2) + "%";
+        $("bar1Tax").style.width = taxPct.toFixed(2) + "%";
+        $("bar1Fee").style.width = "0%";
+        $("bar1Exp").style.width = expPct.toFixed(2) + "%";
+
+        $("leg1Net").textContent = fmtPct(netPct);
+        $("leg1Tax").textContent = fmtPct(taxPct);
+        $("leg1Exp").textContent = fmtPct(expPct);
+        $("leg1Fee").textContent = "0.0%";
+
+        syncTaxPresetHighlight(taxRatePct);
+
+        latestHourlySummary = [
+          "Freelance Developer Hourly Rate & Tax Breakdown",
+          "-----------------------------------------------",
+          "Recommended Minimum Hourly Rate: " + fmtMoney(hourlyRate, 2) + "/hr",
+          "Required Annual Gross Revenue:   " + fmtMoney(grossRevenue, 0) + " (" + fmtMoney(monthlyGross, 0) + "/mo)",
+          "Target Annual Net Take-Home:     " + fmtMoney(netIncome, 0) + " (" + fmtPct(netPct) + ")",
+          "Annual Tax Set-Aside (" + taxRatePct.toFixed(1) + "%):     " + fmtMoney(annualTax, 0) + " (" + fmtMoney(quarterlyTax, 0) + "/quarter)",
+          "Annual Business Expenses:        " + fmtMoney(expenses, 0) + " (" + fmtPct(expPct) + ")",
+          "Total Billable Hours / Year:     " + fmtInt(annualHours) + " hrs (" + hoursPerWeek + " hrs/wk x " + workingWeeks + " wks)"
+        ].join("\n");
+      }
+
+      billableHoursRangeEl.addEventListener("input", function () {
+        billableHoursEl.value = billableHoursRangeEl.value;
+        calcHourly();
+      });
+
+      billableHoursEl.addEventListener("input", function () {
+        var v = clamp(numVal(billableHoursEl, 25), 5, 60);
+        billableHoursRangeEl.value = v;
+        calcHourly();
+      });
+
+      [netIncomeEl, annualExpensesEl, weeksOffEl, taxRateEl].forEach(function (el) {
+        el.addEventListener("input", calcHourly);
+      });
+
+      taxPresets.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var preset = btn.getAttribute("data-rate");
+          if (preset === "custom") {
+            taxRateEl.focus();
+            taxRateEl.select();
+          } else {
+            taxRateEl.value = preset;
+            calcHourly();
+          }
+        });
+      });
+
+      $("copyHourlyBtn").addEventListener("click", function () {
+        copyToClipboard(latestHourlySummary, $("copyHourlyBtn"));
+      });
+
+      $("resetHourlyBtn").addEventListener("click", function () {
+        netIncomeEl.value = 90000;
+        annualExpensesEl.value = 12000;
+        billableHoursEl.value = 25;
+        billableHoursRangeEl.value = 25;
+        weeksOffEl.value = 4;
+        taxRateEl.value = 27.3;
+        calcHourly();
+      });
+
+      // ---------- Tab 2: Upwork & Fiverr Fee Net Profit Estimator ----------
+      var modeFixedBtn = $("modeFixedBtn");
+      var modeHourlyBtn = $("modeHourlyBtn");
+      var fixedAmountField = $("fixedAmountField");
+      var hourlyAmountFields = $("hourlyAmountFields");
+      var projectAmountEl = $("projectAmount");
+      var projectAmountLabel = $("projectAmountLabel");
+      var projectAmountHint = $("projectAmountHint");
+      var contractHourlyRateEl = $("contractHourlyRate");
+      var contractHourlyLabel = $("contractHourlyLabel");
+      var contractHoursEl = $("contractHours");
+      var platformFeePctEl = $("platformFeePct");
+      var platformPresets = $("platformPresets").querySelectorAll(".pill-btn");
+      var processingFeeEl = $("processingFee");
+      var processingInputWrap = $("processingInputWrap");
+      var procPrefix = $("procPrefix");
+      var procSuffix = $("procSuffix");
+      var procPctBtn = $("procPctBtn");
+      var procFlatBtn = $("procFlatBtn");
+      var platformTaxRateEl = $("platformTaxRate");
+      var reverseChargeEl = $("reverseCharge");
+
+      var contractMode = "fixed"; // "fixed" | "hourly"
+      var procUnit = "percent";   // "percent" | "flat"
+      var latestPlatformSummary = "";
+
+      function syncPlatformPresetHighlight(feeValue) {
+        var matched = false;
+        platformPresets.forEach(function (btn) {
+          var preset = btn.getAttribute("data-fee");
+          if (preset !== "custom" && Math.abs(parseFloat(preset) - feeValue) < 0.01) {
+            btn.classList.add("active");
+            matched = true;
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+        if (!matched) {
+          platformPresets.forEach(function (btn) {
+            if (btn.getAttribute("data-fee") === "custom") {
+              btn.classList.add("active");
+            }
+          });
+        }
+      }
+
+      function updateTab2Labels() {
+        var isReverse = reverseChargeEl.checked;
+        if (isReverse) {
+          projectAmountLabel.textContent = "Target Net Take-Home Amount";
+          projectAmountHint.textContent = "What you want to keep after fees & taxes";
+          contractHourlyLabel.textContent = "Target Net Hourly Rate";
+        } else {
+          projectAmountLabel.textContent = "Project / Contract Gross Amount";
+          projectAmountHint.textContent = "Before fees & taxes";
+          contractHourlyLabel.textContent = "Quoted Hourly Rate";
+        }
+      }
+
+      function calcPlatform() {
+        updateTab2Labels();
+
+        var isReverse = reverseChargeEl.checked;
+        var hours = Math.max(0.5, numVal(contractHoursEl, 20));
+        var baseAmount = contractMode === "fixed"
+          ? Math.max(0, numVal(projectAmountEl, 0))
+          : Math.max(0, numVal(contractHourlyRateEl, 0)) * hours;
+
+        var platformFeePct = clamp(numVal(platformFeePctEl, 10), 0, 60);
+        var platformRate = platformFeePct / 100;
+        var procInput = Math.max(0, numVal(processingFeeEl, 0));
+        var taxRatePct = clamp(numVal(platformTaxRateEl, 27.3), 0, 80);
+        var taxRate = taxRatePct / 100;
+
+        var gross = 0;
+        var platformFee = 0;
+        var processingFee = 0;
+        var preTaxProfit = 0;
+        var taxReserve = 0;
+        var netProfit = 0;
+
+        if (!isReverse) {
+          gross = baseAmount;
+          platformFee = gross * platformRate;
+          processingFee = procUnit === "percent"
+            ? gross * (clamp(procInput, 0, 50) / 100)
+            : Math.min(procInput, Math.max(0, gross - platformFee));
+          preTaxProfit = Math.max(0, gross - platformFee - processingFee);
+          taxReserve = preTaxProfit * taxRate;
+          netProfit = Math.max(0, preTaxProfit - taxReserve);
+        } else {
+          netProfit = baseAmount;
+          preTaxProfit = taxRate < 0.99 ? netProfit / (1 - taxRate) : netProfit;
+          taxReserve = Math.max(0, preTaxProfit - netProfit);
+
+          if (procUnit === "percent") {
+            var procRate = clamp(procInput, 0, 35) / 100;
+            var keepFactor = Math.max(0.05, 1 - platformRate - procRate);
+            gross = preTaxProfit / keepFactor;
+            platformFee = gross * platformRate;
+            processingFee = gross * procRate;
+          } else {
+            var keepFactorFlat = Math.max(0.05, 1 - platformRate);
+            gross = (preTaxProfit + procInput) / keepFactorFlat;
+            platformFee = gross * platformRate;
+            processingFee = procInput;
+          }
+        }
+
+        var marginPct = gross > 0 ? (netProfit / gross) * 100 : 0;
+        var totalFees = platformFee + processingFee;
+        var feeSharePct = gross > 0 ? (totalFees / gross) * 100 : 0;
+        var taxSharePct = gross > 0 ? (taxReserve / gross) * 100 : 0;
+
+        if (isReverse) {
+          $("out2HeroLabel").textContent = "Required Gross to Bill Client";
+          $("out2HeroValue").textContent = fmtMoney(gross, 2);
+          if (contractMode === "hourly") {
+            $("out2HeroSub").textContent = "Bill " + fmtMoney(gross / hours, 2) + "/hr for " + hours + " hrs to keep " + fmtMoney(netProfit, 2) + " net";
+          } else {
+            $("out2HeroSub").textContent = "To keep " + fmtMoney(netProfit, 2) + " net take-home (" + fmtPct(marginPct) + " margin)";
+          }
+        } else {
+          $("out2HeroLabel").textContent = "True Net Profit / Take-Home Pay";
+          $("out2HeroValue").textContent = fmtMoney(netProfit, 2);
+          $("out2HeroSub").textContent = "From " + fmtMoney(gross, 2) + " gross \u2022 " + fmtPct(marginPct) + " effective margin";
+        }
+
+        $("out2PlatformFee").textContent = fmtMoney(platformFee, 2);
+        $("out2PlatformPct").textContent = platformFeePct.toFixed(1) + "% of gross";
+        $("out2ProcessingFee").textContent = fmtMoney(processingFee, 2);
+        $("out2ProcessingNote").textContent = procUnit === "percent"
+          ? procInput.toFixed(1) + "% processing fee"
+          : "Flat withdrawal / wire fee";
+        $("out2TaxReserve").textContent = fmtMoney(taxReserve, 2);
+        $("out2TaxNote").textContent = taxRatePct.toFixed(1) + "% of post-fee profit";
+        $("out2Margin").textContent = fmtPct(marginPct);
+
+        if (contractMode === "hourly") {
+          $("out2NetHourly").textContent = "Net " + fmtMoney(netProfit / hours, 2) + " / hr (" + hours + " hrs)";
+        } else {
+          $("out2NetHourly").textContent = "Keep " + fmtMoney(netProfit, 2) + " of " + fmtMoney(gross, 2);
+        }
+
+        $("bar2Net").style.width = marginPct.toFixed(2) + "%";
+        $("bar2Tax").style.width = taxSharePct.toFixed(2) + "%";
+        $("bar2Fee").style.width = feeSharePct.toFixed(2) + "%";
+        $("bar2Exp").style.width = "0%";
+
+        $("leg2Net").textContent = fmtPct(marginPct);
+        $("leg2Tax").textContent = fmtPct(taxSharePct);
+        $("leg2Fee").textContent = fmtPct(feeSharePct);
+        $("leg2Exp").textContent = "0.0%";
+
+        syncPlatformPresetHighlight(platformFeePct);
+
+        latestPlatformSummary = [
+          "Platform Fee & Net Profit Estimate" + (isReverse ? " (Reverse Charge)" : ""),
+          "-----------------------------------------------",
+          "Gross Client Charge:      " + fmtMoney(gross, 2),
+          "Platform Fee (" + platformFeePct.toFixed(1) + "%):     -" + fmtMoney(platformFee, 2),
+          "Processing Fee:          -" + fmtMoney(processingFee, 2),
+          "Tax Reserve (" + taxRatePct.toFixed(1) + "%):      -" + fmtMoney(taxReserve, 2),
+          "True Net Take-Home Pay:   " + fmtMoney(netProfit, 2),
+          "Effective Profit Margin:  " + fmtPct(marginPct)
+        ].join("\n");
+      }
+
+      modeFixedBtn.addEventListener("click", function () {
+        contractMode = "fixed";
+        modeFixedBtn.classList.add("active");
+        modeHourlyBtn.classList.remove("active");
+        fixedAmountField.hidden = false;
+        hourlyAmountFields.hidden = true;
+        calcPlatform();
+      });
+
+      modeHourlyBtn.addEventListener("click", function () {
+        contractMode = "hourly";
+        modeHourlyBtn.classList.add("active");
+        modeFixedBtn.classList.remove("active");
+        fixedAmountField.hidden = true;
+        hourlyAmountFields.hidden = false;
+        calcPlatform();
+      });
+
+      procPctBtn.addEventListener("click", function () {
+        procUnit = "percent";
+        procPctBtn.classList.add("active");
+        procFlatBtn.classList.remove("active");
+        procPrefix.hidden = true;
+        procSuffix.hidden = false;
+        processingInputWrap.classList.remove("has-prefix");
+        processingInputWrap.classList.add("has-suffix");
+        calcPlatform();
+      });
+
+      procFlatBtn.addEventListener("click", function () {
+        procUnit = "flat";
+        procFlatBtn.classList.add("active");
+        procPctBtn.classList.remove("active");
+        procPrefix.hidden = false;
+        procSuffix.hidden = true;
+        processingInputWrap.classList.add("has-prefix");
+        processingInputWrap.classList.remove("has-suffix");
+        calcPlatform();
+      });
+
+      platformPresets.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var fee = btn.getAttribute("data-fee");
+          if (fee === "custom") {
+            platformFeePctEl.focus();
+            platformFeePctEl.select();
+          } else {
+            platformFeePctEl.value = fee;
+            calcPlatform();
+          }
+        });
+      });
+
+      [
+        projectAmountEl,
+        contractHourlyRateEl,
+        contractHoursEl,
+        platformFeePctEl,
+        processingFeeEl,
+        platformTaxRateEl
+      ].forEach(function (el) {
+        el.addEventListener("input", calcPlatform);
+      });
+
+      reverseChargeEl.addEventListener("change", calcPlatform);
+
+      $("copyPlatformBtn").addEventListener("click", function () {
+        copyToClipboard(latestPlatformSummary, $("copyPlatformBtn"));
+      });
+
+      $("resetPlatformBtn").addEventListener("click", function () {
+        contractMode = "fixed";
+        modeFixedBtn.classList.add("active");
+        modeHourlyBtn.classList.remove("active");
+        fixedAmountField.hidden = false;
+        hourlyAmountFields.hidden = true;
+
+        procUnit = "percent";
+        procPctBtn.classList.add("active");
+        procFlatBtn.classList.remove("active");
+        procPrefix.hidden = true;
+        procSuffix.hidden = false;
+        processingInputWrap.classList.remove("has-prefix");
+        processingInputWrap.classList.add("has-suffix");
+
+        projectAmountEl.value = 2000;
+        contractHourlyRateEl.value = 100;
+        contractHoursEl.value = 20;
+        platformFeePctEl.value = 10;
+        processingFeeEl.value = 0;
+        platformTaxRateEl.value = 27.3;
+        reverseChargeEl.checked = false;
+        calcPlatform();
+      });
+
+      // ---------- Init ----------
+      $("currentYear").textContent = String(new Date().getFullYear());
+      calcHourly();
+      calcPlatform();
+    })();
+  </script>
+</body>
+</html>
